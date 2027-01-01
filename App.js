@@ -19,11 +19,18 @@ import {
   luuMaPin,
 } from "./src/storage/nhatKyStorage";
 
+// ============================================================================
+// App.js: Điểm điều hướng chính & quản lý State dùng chung của toàn ứng dụng
+// - Kết hợp Bottom Tabs (Sổ tay, Thống kê) + Native Stack (ChiTiet, ThemSua)
+// - Lưu trữ bền vững dữ liệu xuống thiết bị bằng AsyncStorage
+// ============================================================================
+
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
-// Thanh điều hướng Bottom Tabs (2 tab chính: Sổ tay & Thống kê)
+// Thanh điều hướng Bottom Tabs (nhận props danhSach, maPin, onDoiMaPin từ App)
 function TabsChinh({ danhSach, maPin, onDoiMaPin }) {
+  // Lấy khoảng trống an toàn dưới đáy (thanh vuốt Home Indicator trên iOS/Android)
   const insets = useSafeAreaInsets();
   const demDay = Math.max(insets.bottom, 8);
 
@@ -78,10 +85,12 @@ function TabsChinh({ danhSach, maPin, onDoiMaPin }) {
 }
 
 export default function App() {
+  // State gốc chứa toàn bộ danh sách bài nhật ký và mã PIN hiện tại
   const [danhSach, setDanhSach] = useState(DU_LIEU_MAU);
   const [maPin, setMaPin] = useState("1234");
 
-  // 1. Khôi phục dữ liệu từ AsyncStorage khi mở ứng dụng
+  // 1. useEffect (mảng phụ thuộc rỗng []): chạy 1 lần duy nhất khi mở app
+  //    Đọc dữ liệu đã lưu trong AsyncStorage; nếu mở lần đầu thì lưu DU_LIEU_MAU
   useEffect(() => {
     const khoiTao = async () => {
       const dsDaLuu = await taiDanhSachNhatKy();
@@ -99,14 +108,14 @@ export default function App() {
     khoiTao();
   }, []);
 
-  // 2. Thêm bài nhật ký mới
+  // 2. CREATE: Thêm bài nhật ký mới vào đầu mảng rồi lưu xuống AsyncStorage
   const themNhatKy = async (baiMoi) => {
     const dsMoi = [baiMoi, ...danhSach];
     setDanhSach(dsMoi);
     await luuDanhSachNhatKy(dsMoi);
   };
 
-  // 3. Cập nhật bài nhật ký đã sửa
+  // 3. UPDATE: Dùng .map() thay thế đúng bài có cùng id rồi lưu xuống AsyncStorage
   const suaNhatKy = async (baiDaSua) => {
     const dsMoi = danhSach.map((item) =>
       item.id === baiDaSua.id ? baiDaSua : item
@@ -115,14 +124,14 @@ export default function App() {
     await luuDanhSachNhatKy(dsMoi);
   };
 
-  // 4. Xóa bài nhật ký theo id
+  // 4. DELETE: Dùng .filter() loại bỏ bài có id cần xóa rồi lưu xuống AsyncStorage
   const xoaNhatKy = async (id) => {
     const dsMoi = danhSach.filter((item) => item.id !== id);
     setDanhSach(dsMoi);
     await luuDanhSachNhatKy(dsMoi);
   };
 
-  // 5. Đổi mã PIN khóa mục riêng tư
+  // 5. Cập nhật state mã PIN và lưu xuống AsyncStorage
   const doiMaPin = async (pinMoi) => {
     setMaPin(pinMoi);
     await luuMaPin(pinMoi);

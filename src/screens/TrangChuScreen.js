@@ -17,13 +17,15 @@ import { DANH_SACH_CAM_XUC } from "../data/duLieuMau";
 import { MAU } from "../theme/mauSac";
 
 // Tab 1: Danh sách nhật ký + Tìm kiếm theo từ khóa + Lọc theo cảm xúc
+// - Nhận props: navigation (điều hướng), danhSach (mảng bài viết), maPin (mã PIN hiện tại)
 export default function TrangChuScreen({ navigation, danhSach, maPin }) {
   const insets = useSafeAreaInsets();
+  // State cục bộ phục vụ tìm kiếm, lọc và mở khóa bài riêng tư
   const [tuKhoa, setTuKhoa] = useState("");
   const [camXucLoc, setCamXucLoc] = useState("tat_ca");
   const [baiChoMoKhoa, setBaiChoMoKhoa] = useState(null);
 
-  // Lọc danh sách theo từ khóa và cảm xúc đang chọn
+  // Lọc danh sách theo từ khóa (tiêu đề, nội dung, thẻ) và cảm xúc đang chọn
   const danhSachDaLoc = danhSach.filter((item) => {
     const khopCamXuc =
       camXucLoc === "tat_ca" ? true : item.camXuc === camXucLoc;
@@ -39,10 +41,10 @@ export default function TrangChuScreen({ navigation, danhSach, maPin }) {
     return khopCamXuc && khopTuKhoa;
   });
 
-  // Xử lý khi bấm vào 1 thẻ nhật ký
+  // Xử lý khi bấm vào 1 thẻ nhật ký (truyền tham số { id } sang màn hình Stack ChiTiet)
   const xuLyChonBai = (item) => {
     if (item.riengTu) {
-      // Nếu bài bị khóa riêng tư thì hiện hộp thoại nhập mã PIN
+      // Nếu bài bị khóa riêng tư -> lưu vào state để mở HopThoaiPin
       setBaiChoMoKhoa(item);
     } else {
       navigation.navigate("ChiTiet", { id: item.id });

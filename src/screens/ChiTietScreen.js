@@ -16,13 +16,15 @@ import { Ionicons } from "@expo/vector-icons";
 import { layThongTinCamXuc } from "../data/duLieuMau";
 import { MAU } from "../theme/mauSac";
 
-// Stack: Xem chi tiết bài nhật ký (nhận id từ route.params) + Phóng to ảnh + Sửa/Xóa
+// Stack: Xem chi tiết bài nhật ký + Phóng to ảnh + Chuyển sang Sửa / Xóa
+// - Nhận tham số `id` truyền qua Stack từ route.params
 export default function ChiTietScreen({ route, navigation, danhSach, onXoa }) {
   const insets = useSafeAreaInsets();
   const { id } = route.params || {};
+  // Tìm đúng bài viết trong danhSach dựa vào id
   const baiViet = danhSach.find((item) => item.id === id);
 
-  // State lưu đường dẫn ảnh đang mở phóng to trong Modal
+  // State lưu đường dẫn ảnh đang mở phóng to trong Modal (null = đóng Modal)
   const [anhPhongTo, setAnhPhongTo] = useState(null);
 
   if (!baiViet) {

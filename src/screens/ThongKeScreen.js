@@ -31,18 +31,20 @@ const laTrong7NgayQua = (chuoiNgay) => {
   return ngayBai >= bayNgayTruoc && ngayBai <= homNay;
 };
 
-// Tab 2: Thống kê tâm trạng theo tuần + Cài đặt / Đổi mã PIN
+// Tab 2: Thống kê tâm trạng theo tuần (7 ngày gần nhất) + Cài đặt / Đổi mã PIN
+// - Nhận props: danhSach, maPin (mã PIN hiện tại), onDoiMaPin (hàm lưu PIN mới)
 export default function ThongKeScreen({ danhSach, maPin, onDoiMaPin }) {
   const insets = useSafeAreaInsets();
+  // State cho form đổi mã PIN
   const [pinCu, setPinCu] = useState("");
   const [pinMoi, setPinMoi] = useState("");
 
-  // Lọc các bài viết trong 7 ngày gần nhất
+  // Lọc các bài viết có ngày nằm trong 7 ngày gần nhất
   const baiTrongTuan = danhSach.filter((item) => laTrong7NgayQua(item.ngay));
   const tongTuan = baiTrongTuan.length;
   const tongRiengTu = danhSach.filter((item) => item.riengTu).length;
 
-  // Đếm số lượng từng cảm xúc trong tuần
+  // Tính số lượng và % của từng cảm xúc trong tuần để vẽ thanh tiến độ ngang
   const thongKeCamXuc = DANH_SACH_CAM_XUC.map((cx) => {
     const soLuong = baiTrongTuan.filter((b) => b.camXuc === cx.ma).length;
     const phanTram = tongTuan > 0 ? Math.round((soLuong / tongTuan) * 100) : 0;

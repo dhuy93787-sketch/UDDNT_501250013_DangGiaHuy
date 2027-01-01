@@ -30,7 +30,9 @@ const layNgayHomNay = () => {
   return `${nam}-${thang}-${ngay}`;
 };
 
-// Stack: Màn hình dùng chung cho Thêm mới và Chỉnh sửa bài nhật ký
+// Stack: Màn hình dùng chung cho cả Thêm mới và Chỉnh sửa bài nhật ký
+// - Nếu route.params có `id` -> chế độ Sửa (đổ dữ liệu cũ vào các state)
+// - Nếu không có `id` -> chế độ Thêm mới (khởi tạo giá trị mặc định)
 export default function ThemSuaScreen({
   route,
   navigation,
@@ -42,6 +44,7 @@ export default function ThemSuaScreen({
   const { id } = route.params || {};
   const baiDangSua = id ? danhSach.find((item) => item.id === id) : null;
 
+  // Các state lưu dữ liệu nhập trên form
   const [tieuDe, setTieuDe] = useState(baiDangSua ? baiDangSua.tieuDe : "");
   const [noiDung, setNoiDung] = useState(baiDangSua ? baiDangSua.noiDung : "");
   const [ngay, setNgay] = useState(
