@@ -7,8 +7,10 @@ import {
   Pressable,
   Modal,
   Alert,
+  Platform,
   StyleSheet,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 
 import { layThongTinCamXuc } from "../data/duLieuMau";
@@ -16,6 +18,7 @@ import { MAU } from "../theme/mauSac";
 
 // Stack: Xem chi tiết bài nhật ký (nhận id từ route.params) + Phóng to ảnh + Sửa/Xóa
 export default function ChiTietScreen({ route, navigation, danhSach, onXoa }) {
+  const insets = useSafeAreaInsets();
   const { id } = route.params || {};
   const baiViet = danhSach.find((item) => item.id === id);
 
@@ -32,8 +35,16 @@ export default function ChiTietScreen({ route, navigation, danhSach, onXoa }) {
 
   const camXuc = layThongTinCamXuc(baiViet.camXuc);
 
-  // Xác nhận trước khi xóa bài
-  const xacNhanXoa = () => {
+  // Xác nhận trước khi xóa bài (tương thích cả Android, iOS và Web)
+  const xacNhanXoa = async () => {
+    if (Platform.OS === "web") {
+      if (window.confirm("Bạn có chắc muốn xóa bài nhật ký này không?")) {
+        await onXoa(baiViet.id);
+        navigation.goBack();
+      }
+      return;
+    }
+
     Alert.alert(
       "Xóa trang nhật ký",
       "Bạn có chắc muốn xóa bài nhật ký này không?",
@@ -123,7 +134,12 @@ export default function ChiTietScreen({ route, navigation, danhSach, onXoa }) {
       </ScrollView>
 
       {/* Thanh nút Sửa và Xóa ở đáy màn hình */}
-      <View style={styles.thanhHanhDong}>
+      <View
+        style={[
+          styles.thanhHanhDong,
+          { paddingBottom: Math.max(insets.bottom, 14) },
+        ]}
+      >
         <Pressable
           style={styles.nutSua}
           onPress={() => navigation.navigate("ThemSua", { id: baiViet.id })}

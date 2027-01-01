@@ -8,7 +8,7 @@ import {
   Pressable,
   StyleSheet,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 
 import TheNhatKy from "../components/TheNhatKy";
@@ -18,6 +18,7 @@ import { MAU } from "../theme/mauSac";
 
 // Tab 1: Danh sách nhật ký + Tìm kiếm theo từ khóa + Lọc theo cảm xúc
 export default function TrangChuScreen({ navigation, danhSach, maPin }) {
+  const insets = useSafeAreaInsets();
   const [tuKhoa, setTuKhoa] = useState("");
   const [camXucLoc, setCamXucLoc] = useState("tat_ca");
   const [baiChoMoKhoa, setBaiChoMoKhoa] = useState(null);
@@ -55,9 +56,9 @@ export default function TrangChuScreen({ navigation, danhSach, maPin }) {
   }, ${homNay.getFullYear()}`;
 
   return (
-    <SafeAreaView style={styles.khung} edges={["top"]}>
-      {/* Bìa sổ tay màu xanh rêu rừng */}
-      <View style={styles.biaSo}>
+    <View style={styles.khung}>
+      {/* Bìa sổ tay màu xanh rêu rừng tràn viền sát đỉnh màn hình */}
+      <View style={[styles.biaSo, { paddingTop: insets.top + 14 }]}>
         <View style={styles.hangBia}>
           <View>
             <Text style={styles.ngayHomNay}>{chuoiHomNay}</Text>
@@ -168,7 +169,7 @@ export default function TrangChuScreen({ navigation, danhSach, maPin }) {
           navigation.navigate("ChiTiet", { id: idCanMo });
         }}
       />
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -224,13 +225,18 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: MAU.theGiay,
     marginHorizontal: 16,
-    marginTop: -20,
+    marginTop: -22,
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: 99,
     borderWidth: 1,
     borderColor: MAU.vienGiay,
     gap: 8,
+    elevation: 2,
+    shadowColor: "#000",
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
   },
   oTimKiem: {
     flex: 1,

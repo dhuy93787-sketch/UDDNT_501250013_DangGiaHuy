@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { StatusBar } from "expo-status-bar";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { NavigationContainer } from "@react-navigation/native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -24,6 +24,9 @@ const Stack = createNativeStackNavigator();
 
 // Thanh điều hướng Bottom Tabs (2 tab chính: Sổ tay & Thống kê)
 function TabsChinh({ danhSach, maPin, onDoiMaPin }) {
+  const insets = useSafeAreaInsets();
+  const demDay = Math.max(insets.bottom, 8);
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -33,8 +36,8 @@ function TabsChinh({ danhSach, maPin, onDoiMaPin }) {
         tabBarStyle: {
           backgroundColor: MAU.theGiay,
           borderTopColor: MAU.vienGiay,
-          height: 62,
-          paddingBottom: 8,
+          height: 56 + demDay,
+          paddingBottom: demDay,
           paddingTop: 6,
         },
         tabBarLabelStyle: {

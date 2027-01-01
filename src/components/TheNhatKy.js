@@ -98,6 +98,11 @@ const styles = StyleSheet.create({
     borderLeftWidth: 5,
     padding: 12,
     marginBottom: 12,
+    elevation: 1,
+    shadowColor: "#000",
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    shadowOffset: { width: 0, height: 1 },
   },
   theNhan: {
     opacity: 0.85,

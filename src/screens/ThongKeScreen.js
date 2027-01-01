@@ -10,7 +10,7 @@ import {
   Platform,
   StyleSheet,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 
 import { DANH_SACH_CAM_XUC } from "../data/duLieuMau";
@@ -33,6 +33,7 @@ const laTrong7NgayQua = (chuoiNgay) => {
 
 // Tab 2: Thống kê tâm trạng theo tuần + Cài đặt / Đổi mã PIN
 export default function ThongKeScreen({ danhSach, maPin, onDoiMaPin }) {
+  const insets = useSafeAreaInsets();
   const [pinCu, setPinCu] = useState("");
   const [pinMoi, setPinMoi] = useState("");
 
@@ -66,7 +67,15 @@ export default function ThongKeScreen({ danhSach, maPin, onDoiMaPin }) {
   };
 
   return (
-    <SafeAreaView style={styles.khung} edges={["top"]}>
+    <View style={styles.khung}>
+      {/* Bìa đầu trang đồng bộ màu xanh rêu với Tab Sổ tay */}
+      <View style={[styles.biaThongKe, { paddingTop: insets.top + 14 }]}>
+        <Text style={styles.tieuDe}>Góc Nhìn Tuần Này</Text>
+        <Text style={styles.moTa}>
+          Theo dõi nhịp cảm xúc trong 7 ngày gần nhất của bạn
+        </Text>
+      </View>
+
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
@@ -75,11 +84,6 @@ export default function ThongKeScreen({ danhSach, maPin, onDoiMaPin }) {
           contentContainerStyle={styles.noiDungCuon}
           keyboardShouldPersistTaps="handled"
         >
-          {/* Tiêu đề */}
-          <Text style={styles.tieuDe}>Góc Nhìn Tuần Này</Text>
-          <Text style={styles.moTa}>
-            Theo dõi nhịp cảm xúc trong 7 ngày gần nhất của bạn
-          </Text>
 
           {/* 3 thẻ tóm tắt nhanh */}
           <View style={styles.hangTomTat}>
@@ -167,7 +171,7 @@ export default function ThongKeScreen({ danhSach, maPin, onDoiMaPin }) {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -176,20 +180,26 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: MAU.nenGiay,
   },
+  biaThongKe: {
+    backgroundColor: MAU.xanhReu,
+    paddingHorizontal: 20,
+    paddingBottom: 20,
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+  },
   noiDungCuon: {
     padding: 16,
     paddingBottom: 32,
   },
   tieuDe: {
-    fontSize: 24,
+    fontSize: 23,
     fontWeight: "800",
-    color: MAU.chuChinh,
+    color: MAU.trang,
   },
   moTa: {
     fontSize: 13,
-    color: MAU.chuPhu,
+    color: "#CBE0D7",
     marginTop: 4,
-    marginBottom: 16,
   },
   hangTomTat: {
     flexDirection: "row",

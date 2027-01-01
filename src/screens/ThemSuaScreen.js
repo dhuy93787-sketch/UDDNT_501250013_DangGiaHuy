@@ -13,6 +13,7 @@ import {
   ActivityIndicator,
   StyleSheet,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import * as Location from "expo-location";
@@ -37,6 +38,7 @@ export default function ThemSuaScreen({
   onThem,
   onSua,
 }) {
+  const insets = useSafeAreaInsets();
   const { id } = route.params || {};
   const baiDangSua = id ? danhSach.find((item) => item.id === id) : null;
 
@@ -188,7 +190,10 @@ export default function ThemSuaScreen({
       keyboardVerticalOffset={Platform.OS === "ios" ? 90 : 0}
     >
       <ScrollView
-        contentContainerStyle={styles.noiDungCuon}
+        contentContainerStyle={[
+          styles.noiDungCuon,
+          { paddingBottom: Math.max(insets.bottom, 20) + 24 },
+        ]}
         keyboardShouldPersistTaps="handled"
       >
         {/* Tiêu đề & Ngày */}
@@ -395,7 +400,8 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   oCamXuc: {
-    width: "48%",
+    flexBasis: "47%",
+    flexGrow: 1,
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
